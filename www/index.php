@@ -74,7 +74,8 @@
 
     for ($a = 1; $a <=9; $a++){
     for($b=1; $b <=9; $b++){
-        print_r ($a*$b);
+        echo $a*$b .' ';
+
     }
     echo '<br>';
     }
