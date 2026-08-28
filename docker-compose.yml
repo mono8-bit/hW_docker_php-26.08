@@ -1,0 +1,17 @@
+services:
+  app:
+    container_name: "hello_back"
+    image: nginx:latest
+    ports:
+      - "8081:80"
+    volumes:
+      - "./www:/usr/share/nginx/html"
+      - "./logs:/var/log/nginx"
+      - "./conf:/etc/nginx/conf.d"
+    depends_on:
+      - php
+  php:
+    container_name: "hell_php"
+    image: php:8.4-fpm
+    volumes:
+      - "./www:/usr/share/nginx/html"
