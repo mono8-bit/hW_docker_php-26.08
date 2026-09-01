@@ -60,15 +60,28 @@
 
 // найти пацана старше 18
 
-    $list = [
-        ['name' => 'Homelander', 'age' => 18],
-        ['name' => 'Butcher', 'age' => 21],
-        ['name' => 'Black Noir', 'age' => 19],
-        ];
-    foreach ($list as $hero){
-            if ($hero['age'] > 18)
-                echo "{$hero['name']} - {$hero['age']} <br>";
+$list = [
+    ['name' => 'Homelander', 'age' => 18],
+    ['name' => 'Butcher', 'age' => 21],
+    ['name' => 'Black Noir', 'age' => 19],
+];
+
+function checkAge($age){
+    if ($age < 0) {
+        throw new \Exception('Errorrr' . "<br>");
+    }
+}
+try {
+    foreach ($list as $hero) {
+        checkAge($hero['age']);
+
+        if ($hero['age'] > 18) {
+            echo "{$hero['name']} - {$hero['age']}<br>";
         }
+    }
+} catch (\Exception $e) {
+    echo 'Ошибка:' . "<br>";
+}
 
 // таблица умножения 1
 
